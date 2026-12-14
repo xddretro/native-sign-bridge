@@ -1,0 +1,30 @@
+{
+  "manifest_version": 3,
+  "name": "Local Document Signer Bridge",
+  "version": "1.0.0",
+  "description": "Prototype browser extension for local CMS/PKCS#7 document signing via Native Messaging.",
+  "permissions": [
+    "nativeMessaging",
+    "storage"
+  ],
+  "background": {
+    "service_worker": "src/background_service_worker.js",
+    "type": "module"
+  },
+  "action": {
+    "default_popup": "src/popup.html",
+    "default_title": "Local Document Signer"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "http://localhost/*",
+        "http://127.0.0.1/*"
+      ],
+      "js": [
+        "src/content_bridge.js"
+      ],
+      "run_at": "document_start"
+    }
+  ]
+}
