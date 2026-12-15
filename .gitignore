@@ -1,0 +1,11 @@
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+logs/
+*.log
+certificates/*.p12
+certificates/*.pem
+!certificates/.gitkeep
+native_host/host_manifest_generated.json
+.DS_Store
