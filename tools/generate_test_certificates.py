@@ -124,6 +124,10 @@ def export_subscriber_pkcs12(
     )
     output_path.write_bytes(pkcs12_bytes)
 
+    public_certificate_path = output_path.with_suffix(".pem")
+    public_certificate_bytes = certificate.public_bytes(serialization.Encoding.PEM)
+    public_certificate_path.write_bytes(public_certificate_bytes)
+
     return output_path
 
 
@@ -136,7 +140,7 @@ def generate_all_demo_certificates(output_directory: Path) -> list[Path]:
     root_ca_path.write_bytes(ca_certificate.public_bytes(serialization.Encoding.PEM))
 
     rsa_profile = SubscriberProfile(
-        common_name="Komarov Dmitriy (Prototype RSA)",
+        common_name="Komarov Daniil (Prototype RSA)",
         organization_name="KB-231 Study Prototype",
         pin_code="1234",
         output_filename="komarov_rsa2048.p12",
