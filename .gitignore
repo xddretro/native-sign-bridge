@@ -9,3 +9,4 @@ certificates/*.pem
 !certificates/.gitkeep
 native_host/host_manifest_generated.json
 .DS_Store
+native_host/com.kb231.native_sign_bridge.json
