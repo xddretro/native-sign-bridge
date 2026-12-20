@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Native Sign Bridge — Настройки</title>
+  <link rel="stylesheet" href="./popup.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Native Sign Bridge</h1>
+    <p class="subtitle">Доверенные сайты (Allowlist)</p>
+
+    <form id="add-origin-form" class="add-form">
+      <input
+        id="origin-input"
+        type="text"
+        placeholder="http://localhost:8000"
+        autocomplete="off"
+      >
+      <button type="submit">Добавить</button>
+    </form>
+
+    <p id="error-box" class="error-box" hidden></p>
+
+    <ul id="origins-list" class="origins-list"></ul>
+
+    <div class="footer-actions">
+      <button id="reset-button" type="button" class="secondary-button">
+        Сбросить по умолчанию
+      </button>
+    </div>
+  </main>
+  <script type="module" src="./popup.js"></script>
+</body>
+</html>
