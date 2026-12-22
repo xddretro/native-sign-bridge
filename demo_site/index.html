@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Демо-стенд электронной подписи — Native Sign Bridge</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="page-wrapper">
+    <header class="page-header">
+      <div>
+        <h1>Демонстрационный стенд подписания данных (CMS / PKCS#7)</h1>
+        <p class="disclaimer">
+          Учебный прототип на базе Chromium Native Messaging (Manifest V3). Не является сертифицированным СКЗИ.
+        </p>
+      </div>
+      <div class="status-panel">
+        <div class="status-line">
+          <span>Текущий Origin:</span>
+          <code id="bridge-origin-text">-</code>
+        </div>
+        <div class="status-line">
+          <span>Статус моста:</span>
+          <span id="bridge-status-badge" class="badge badge-neutral">Проверка...</span>
+          <button id="check-status-btn" type="button" class="secondary-btn">Проверить</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="operation-alert" class="alert-box" hidden></div>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>1. Выбор сертификата ключа проверки ЭП</h2>
+        <button id="load-certs-btn" type="button" class="secondary-btn">Обновить список</button>
+      </div>
+      <select id="certificate-select" class="full-input">
+        <option value="">— Нажмите «Обновить список» для чтения контейнеров PKCS#12 —</option>
+      </select>
+      <div id="certificate-details" class="meta-box">
+        Сертификаты не загружены.
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>2. Подписываемые данные</h2>
+        <div class="radio-group">
+          <label>
+            <input type="radio" name="source-type" id="source-text-radio" value="text" checked>
+            Текстовый документ
+          </label>
+          <label>
+            <input type="radio" name="source-type" id="source-file-radio" value="file">
+            Локальный файл / тест &gt; 512 КБ
+          </label>
+        </div>
+      </div>
+
+      <div id="text-source-panel">
+        <label class="field-label" for="document-name-input">Имя документа:</label>
+        <input id="document-name-input" type="text" class="full-input" value="contract_42.txt">
+
+        <label class="field-label" for="document-text-input">Содержимое документа (UTF-8):</label>
+        <textarea id="document-text-input" rows="5" class="full-input">Заявка №42 от 20.12.2026
+Поставка серверного оборудования согласована.
+Итоговая сумма: 145 000 руб. 00 коп.</textarea>
+      </div>
+
+      <div id="file-source-panel" hidden>
+        <div class="file-controls">
+          <input id="document-file-input" type="file">
+          <button id="generate-large-btn" type="button" class="secondary-btn">
+            Сгенерировать тестовый буфер 600 КБ
+          </button>
+        </div>
+        <p id="file-summary-text" class="hint-text">Файл не выбран.</p>
+      </div>
+
+      <div class="options-row">
+        <label class="checkbox-label">
+          <input id="force-hash-checkbox" type="checkbox">
+          Передавать в нативный хост только SHA-256 хэш (режим больших документов)
+        </label>
+        <button id="sign-btn" type="button" class="primary-btn">Подписать данные</button>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-header">
+        <h2>3. Откреплённая подпись CMS (PKCS#7 DER в Base64) и проверка</h2>
+        <div class="button-row">
+          <button id="download-p7s-btn" type="button" class="secondary-btn" disabled>
+            Скачать .p7s
+          </button>
+          <button id="verify-btn" type="button" class="primary-btn">
+            Проверить подпись
+          </button>
+        </div>
+      </div>
+
+      <div id="result-meta-grid" class="meta-box">
+        Подпись ещё не сформирована.
+      </div>
+
+      <label class="field-label" for="signature-base64-textarea">Блок подписи (Base64):</label>
+      <textarea
+        id="signature-base64-textarea"
+        rows="5"
+        class="full-input mono-textarea"
+        placeholder="После подтверждения операции и ввода PIN-кода в нативном окне здесь появится Base64-подпись..."
+      ></textarea>
+
+      <div id="verify-result-box" class="alert-box" hidden></div>
+    </section>
+  </div>
+
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
